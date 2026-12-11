@@ -148,18 +148,18 @@ static void testRegHash(void) {
 
     uint32_t mask = (1u << API_HASH_BITS) - 1;
 
-    char reg1[12] = "N12345      ";
+    char reg1[13] = "N12345      ";
     uint32_t h1 = regHash(reg1);
     uint32_t h2 = regHash(reg1);
     ASSERT_INT_EQ("reg consistent", h1, h2);
     ASSERT_TRUE("reg in range", h1 <= mask);
 
-    char reg2[12] = "G-ABCD      ";
+    char reg2[13] = "G-ABCD      ";
     uint32_t h3 = regHash(reg2);
     ASSERT_TRUE("reg diff", h1 != h3);
     ASSERT_TRUE("reg diff in range", h3 <= mask);
 
-    char reg3[12] = "            ";
+    char reg3[13] = "            ";
     uint32_t h4 = regHash(reg3);
     ASSERT_TRUE("reg empty in range", h4 <= mask);
 
@@ -173,13 +173,13 @@ static void testCallsignHash(void) {
 
     uint32_t mask = (1u << API_HASH_BITS) - 1;
 
-    char cs1[8] = "BAW256  ";
+    char cs1[9] = "BAW256  ";
     uint32_t h1 = callsignHash(cs1);
     uint32_t h2 = callsignHash(cs1);
     ASSERT_INT_EQ("cs consistent", h1, h2);
     ASSERT_TRUE("cs in range", h1 <= mask);
 
-    char cs2[8] = "DLH1234 ";
+    char cs2[9] = "DLH1234 ";
     uint32_t h3 = callsignHash(cs2);
     ASSERT_TRUE("cs diff", h1 != h3);
     ASSERT_TRUE("cs diff in range", h3 <= mask);
